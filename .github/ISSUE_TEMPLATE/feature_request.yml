@@ -1,0 +1,101 @@
+name: Feature request
+description: Suggest a new validator, option or improvement
+title: "[FEATURE] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. Please search [existing issues](https://github.com/aniru-dh21/snap-validate/issues) first.
+        To ask for a new **phone or postcode country**, use the "New country format" form instead.
+
+  - type: input
+    id: version
+    attributes:
+      label: snap-validate version
+      description: The version you are using now.
+      placeholder: e.g. 0.5.3
+    validations:
+      required: true
+
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime
+      description: Where would you use this feature?
+      options:
+        - Node.js
+        - Browser
+        - Both
+        - Other (say which below)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Feature category
+      options:
+        - New validator
+        - Enhancement to an existing validator
+        - New chaining / validation method
+        - TypeScript types
+        - Performance
+        - Security
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and why can't you do it today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Code to reproduce or proposed API
+      description: Code that shows what you can't do today, or how you would like to use the feature. It is formatted as JavaScript automatically.
+      render: javascript
+      placeholder: |
+        const { validators } = require('snap-validate');
+
+        validators.iban('DE89 3704 0044 0532 0130 00').validate();
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What the code above should return or do.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: What happens today when you run the code above (an error, a workaround you use, or "not possible").
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other ways to solve this, and any compatibility, security or performance concerns.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues and this is not a duplicate.
+          required: true

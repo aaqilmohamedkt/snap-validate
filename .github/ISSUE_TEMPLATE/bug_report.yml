@@ -1,0 +1,112 @@
+name: Bug report
+description: Something in snap-validate doesn't work as expected
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please search [existing issues](https://github.com/aniru-dh21/snap-validate/issues) first.
+        **Security vulnerabilities must not be reported here**: use [private vulnerability reporting](https://github.com/aniru-dh21/snap-validate/security/advisories/new) instead.
+
+  - type: input
+    id: version
+    attributes:
+      label: snap-validate version
+      description: Run `npm ls snap-validate` to check.
+      placeholder: e.g. 0.5.3
+    validations:
+      required: true
+
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Runtime
+      description: Where does the bug happen?
+      options:
+        - Node.js
+        - Browser
+        - Both
+        - Other (say which below)
+    validations:
+      required: true
+
+  - type: input
+    id: runtime-version
+    attributes:
+      label: Node.js or browser version
+      placeholder: e.g. Node.js 20.11.0, Chrome 131, Safari 18
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      multiple: true
+      options:
+        - Email
+        - Phone
+        - Zip / postcode
+        - Credit card / card expiry / CVV
+        - URL
+        - UUID
+        - Password
+        - Alphanumeric / numeric
+        - Custom validators
+        - Async validation
+        - Conditional validation
+        - Schema validation
+        - Regex patterns / ReDoS protection
+        - TypeScript types
+        - Other
+    validations:
+      required: false
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Code to reproduce
+      description: The smallest piece of code that shows the problem. It is formatted as JavaScript automatically.
+      render: javascript
+      placeholder: |
+        const { validators } = require('snap-validate');
+
+        const result = validators.email('user@example.com').validate();
+        console.log(result);
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+      description: What you expected to happen.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: What happened instead. Include error messages or stack traces if there are any.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Operating system, bundler, anything else that might help.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues and this is not a duplicate.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true

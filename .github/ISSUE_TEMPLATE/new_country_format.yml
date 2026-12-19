@@ -1,0 +1,97 @@
+name: New country format
+description: Ask for phone number or postcode validation for a new country
+title: "[COUNTRY] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form to add a country to `validators.phone()` or `validators.zipCode()`.
+        Please check the country isn't already supported (see `src/validators/phone.js` and `src/validators/zipCode.js`) and that there is no open issue for it.
+
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      description: The country name and its ISO 3166-1 alpha-2 code.
+      placeholder: e.g. Spain (ES)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Phone or postcode
+      options:
+        - Phone number
+        - Postcode / zip code
+        - Both
+    validations:
+      required: true
+
+  - type: textarea
+    id: rules
+    attributes:
+      label: Format rules
+      description: |
+        Describe the format in words: length, allowed characters, fixed prefixes, ranges that are not used, spaces or dashes that are allowed.
+        For phone numbers, give the country calling code and say whether the national trunk prefix (such as a leading 0) is allowed.
+      placeholder: |
+        - 5 digits
+        - The first two digits are the province, 01 to 52
+        - No spaces or dashes
+    validations:
+      required: true
+
+  - type: input
+    id: source
+    attributes:
+      label: Official source
+      description: A link to the postal service, telecom regulator or another official definition of the format.
+      placeholder: https://
+    validations:
+      required: true
+
+  - type: textarea
+    id: valid
+    attributes:
+      label: Valid examples
+      description: At least 3 values that must pass, one per line.
+      render: text
+      placeholder: |
+        28013
+        08001
+        52001
+    validations:
+      required: true
+
+  - type: textarea
+    id: invalid
+    attributes:
+      label: Invalid examples
+      description: At least 3 values that must fail, one per line. Add a short reason after each if you can.
+      render: text
+      placeholder: |
+        2801     (too short)
+        53001    (province 53 does not exist)
+        28-013   (dash not allowed)
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Edge cases, regional exceptions, or anything else worth knowing.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I gave at least 3 valid and 3 invalid examples.
+          required: true
+        - label: I would like to open the pull request for this myself.
+          required: false
