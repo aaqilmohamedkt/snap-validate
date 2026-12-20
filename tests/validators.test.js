@@ -1077,7 +1077,9 @@ describe('Snap Validate Tests', () => {
       'http://192.168.1.1/path',
       'http://xn--e1afmkfd.xn--p1ai',
       'http://my-site.example.com',
+      'http://example.com.',
       'http://example.com./',
+      'http://[::1]:8080',
       'https://例え.jp',
       'HTTPS://EXAMPLE.COM',
       'http://1.2.3',
@@ -1099,7 +1101,12 @@ describe('Snap Validate Tests', () => {
       'http://256.1.1.1',
       'http://1.2.3.999',
       'http://01.02.03.04',
-      'http://10.0.0.010:8080/'
+      'http://10.0.0.010:8080/',
+      'http://a..b.com',
+      'http://example.com..',
+      'http://user@.example.com/',
+      'http://user@./',
+      'http://1.2..3.4'
     ])('rejects an impossible host in %s', (value) => {
       expect(validators.url(value).validate().errors).toEqual([
         'Invalid URL format'

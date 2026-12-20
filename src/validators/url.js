@@ -45,7 +45,8 @@ const hasValidHost = (value) => {
     return labels.every(isValidOctet);
   }
   return labels.every(
-    (label) => !label.startsWith('-') && !label.endsWith('-')
+    (label) =>
+      label.length > 0 && !label.startsWith('-') && !label.endsWith('-')
   );
 };
 
