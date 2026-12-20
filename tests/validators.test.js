@@ -1203,6 +1203,35 @@ describe('Snap Validate Tests', () => {
       expect(result.isValid).toBe(true);
     });
 
+    test('should validate password within custom maximum length', () => {
+      const result = validators
+        .password('StrongPass123', { maxLength: 64 })
+        .validate();
+      expect(result.isValid).toBe(true);
+    });
+
+    test('should validate password exactly at maximum length', () => {
+      const result = validators
+        .password('StrongPass123', { maxLength: 13 })
+        .validate();
+      expect(result.isValid).toBe(true);
+    });
+
+    test('should reject password longer than maximum length', () => {
+      const result = validators
+        .password('StrongPass123', { maxLength: 12 })
+        .validate();
+      expect(result.isValid).toBe(false);
+      expect(result.errors).toContain('Password must be at most 12 characters');
+    });
+
+    test('should have no maximum length by default', () => {
+      const result = validators
+        .password(`StrongPass123${'a'.repeat(1000)}`)
+        .validate();
+      expect(result.isValid).toBe(true);
+    });
+
     test('should validate password with special characters when required', () => {
       const result = validators
         .password('Pass123!', {

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`password()` accepts a `maxLength` option** - `validators.password(value, { maxLength: 64 })` rejects longer passwords with "Password must be at most 64 characters". There is no maximum by default, so existing code is unchanged. ([#128](https://github.com/aniru-dh21/snap-validate/issues/128))
 - **`cardExpiry` preset** - `validators.cardExpiry(value)` accepts `MM/YY`, `MM/YYYY` and `MMYY`, with or without spaces, and a card is valid until the end of its expiry month. A past month reports "Card has expired"; a bad format, a month outside 01 to 12 or a date more than 20 years ahead reports "Invalid expiry date". It uses the device's local time; pass `{ now }` to control it. ([#92](https://github.com/aniru-dh21/snap-validate/issues/92))
 - **`cvv` preset** - `validators.cvv(value, { brand })` needs 4 digits for `amex` and 3 for the other brands `detectCardBrand()` returns. Without a brand, 3 or 4 digits are accepted. ([#92](https://github.com/aniru-dh21/snap-validate/issues/92))
 - **`detectCardBrand(number)`** - returns the card brand (`amex`, `diners`, `jcb`, `visa`, `mastercard`, `discover` or `unionpay`) from the leading digits, or `null`. Spaces and dashes are ignored, partial input works (`'4'` is `visa`), and only seven brands are detected. It is exported at the top level, not as a validator. ([#92](https://github.com/aniru-dh21/snap-validate/issues/92))

@@ -36,6 +36,7 @@ type Expect<T extends true> = T;
 // --- predefined validators and chaining ------------------------------------
 const passwordOptions: PasswordOptions = {
   minLength: 8,
+  maxLength: 64,
   requireSpecialChars: true
 };
 validators.password('Secret123!', passwordOptions);

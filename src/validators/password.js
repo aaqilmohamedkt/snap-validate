@@ -3,6 +3,7 @@ const { BaseValidator } = require('../core/BaseValidator');
 const password = (value, options = {}) => {
   const {
     minLength = 8,
+    maxLength,
     requireUppercase = true,
     requireLowercase = true,
     requireNumbers = true,
@@ -12,6 +13,14 @@ const password = (value, options = {}) => {
   const validator = new BaseValidator(value)
     .required('Password is required')
     .min(minLength, `Password must be at least ${minLength} characters`);
+
+  // No maximum by default, so existing code is unchanged.
+  if (maxLength !== undefined) {
+    validator.max(
+      maxLength,
+      `Password must be at most ${maxLength} characters`
+    );
+  }
 
   if (requireUppercase) {
     validator.pattern(
