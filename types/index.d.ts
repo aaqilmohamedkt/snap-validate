@@ -67,6 +67,7 @@ declare module 'snap-validate' {
    */
   export interface PasswordOptions {
     minLength?: number;
+    maxLength?: number;
     requireUppercase?: boolean;
     requireLowercase?: boolean;
     requireNumbers?: boolean;

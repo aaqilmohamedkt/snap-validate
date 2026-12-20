@@ -3,15 +3,41 @@ const { BaseValidator } = require('../core/BaseValidator');
 const password = (value, options = {}) => {
   const {
     minLength = 8,
+    maxLength,
     requireUppercase = true,
     requireLowercase = true,
     requireNumbers = true,
     requireSpecialChars = false
   } = options;
 
+  // A bad maxLength is a programming mistake, not a bad password, so throw
+  // instead of failing every value (same approach as between()).
+  if (maxLength !== undefined) {
+    if (typeof maxLength !== 'number' || Number.isNaN(maxLength)) {
+      const shown =
+        typeof maxLength === 'string' ? `'${maxLength}'` : String(maxLength);
+      throw new TypeError(
+        `password(): maxLength must be a number, got ${shown}`
+      );
+    }
+    if (typeof minLength === 'number' && maxLength < minLength) {
+      throw new TypeError(
+        `password(): maxLength (${maxLength}) is smaller than minLength (${minLength})`
+      );
+    }
+  }
+
   const validator = new BaseValidator(value)
     .required('Password is required')
     .min(minLength, `Password must be at least ${minLength} characters`);
+
+  // No maximum by default, so existing code is unchanged.
+  if (maxLength !== undefined) {
+    validator.max(
+      maxLength,
+      `Password must be at most ${maxLength} characters`
+    );
+  }
 
   if (requireUppercase) {
     validator.pattern(
