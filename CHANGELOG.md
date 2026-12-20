@@ -26,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Tests cover the email transform for non-string values** - `validators.email(123)` (and other non-strings) is asserted to fail with "Invalid email format" rather than crash; the safe-regex unsafe-pattern and throwing-regex branches are already covered in `tests/safeRegex.test.js`. ([#35](https://github.com/aniru-dh21/snap-validate/issues/35))
+
 - **URL hosts with empty labels are rejected** - `validators.url()` no longer accepts hosts such as `a..b.com`, `example.com..` or `user@.example.com`; one trailing dot (`example.com.`) stays valid. ([#155](https://github.com/aniru-dh21/snap-validate/issues/155))
 - **`cardExpiry` accepts a string or timestamp for `now`** - passing `now` as a string or a timestamp used to crash with "today.getFullYear is not a function". It now accepts a `Date`, a timestamp, an ISO string or a `YYYY-MM-DD` date, which is read as a calendar date so it stays in the same month in every time zone. A past month still reports "Card has expired"; an unparseable or rolled-over date such as `'2026-13-01'` or `'2026-02-30'` reports "Invalid expiry date". ([#147](https://github.com/aniru-dh21/snap-validate/issues/147))
 - **UK postcodes reject letters Royal Mail never uses in a position** - `validators.zipCode(value, 'uk')` now enforces the Royal Mail letter-position rules, so postcodes such as `QQ1 1QQ`, `AI1 1AA` and `SW1A 1CA` are rejected. ([#121](https://github.com/aniru-dh21/snap-validate/issues/121))
