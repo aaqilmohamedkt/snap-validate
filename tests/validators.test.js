@@ -1232,6 +1232,53 @@ describe('Snap Validate Tests', () => {
       expect(result.isValid).toBe(true);
     });
 
+    test('should apply maximum length alongside the other rules', () => {
+      const options = { maxLength: 20, requireSpecialChars: true };
+      expect(
+        validators.password('StrongPass123!', options).validate().isValid
+      ).toBe(true);
+      const tooLong = validators
+        .password('StrongPass123!extra-long', options)
+        .validate();
+      expect(tooLong.isValid).toBe(false);
+      expect(tooLong.errors).toContain(
+        'Password must be at most 20 characters'
+      );
+      const noSpecial = validators
+        .password('StrongPass123', options)
+        .validate();
+      expect(noSpecial.isValid).toBe(false);
+      expect(noSpecial.errors).toContain(
+        'Password must contain at least one special character'
+      );
+    });
+
+    test('should throw a TypeError for a non-number maxLength', () => {
+      expect(() =>
+        validators.password('StrongPass123', { maxLength: '64' })
+      ).toThrow(
+        new TypeError("password(): maxLength must be a number, got '64'")
+      );
+      expect(() =>
+        validators.password('StrongPass123', { maxLength: NaN })
+      ).toThrow(
+        new TypeError('password(): maxLength must be a number, got NaN')
+      );
+    });
+
+    test('should throw a TypeError when maxLength is below minLength', () => {
+      expect(() =>
+        validators.password('StrongPass123', {
+          minLength: 10,
+          maxLength: 8
+        })
+      ).toThrow(
+        new TypeError(
+          'password(): maxLength (8) is smaller than minLength (10)'
+        )
+      );
+    });
+
     test('should validate password with special characters when required', () => {
       const result = validators
         .password('Pass123!', {

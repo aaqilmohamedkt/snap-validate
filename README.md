@@ -359,6 +359,9 @@ validators.password('MyPass123!', {
 
 Setting `maxLength` is worth considering if you hash passwords with bcrypt, which
 only uses the first 72 bytes, or if very long inputs would make hashing slow.
+Note that `maxLength` counts characters, while bcrypt's limit is in bytes, and
+an emoji or accented letter takes several bytes — so `maxLength: 72` does not
+by itself keep a password within bcrypt's 72-byte limit.
 
 ### Alphanumeric Validation
 
